@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GitHub Profile Searcher — Bobokulov Shakhzod</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <h1>🐙 GitHub Profile Searcher</h1>
+    <div class="tools">
+      <span id="rate" class="muted small">—</span>
+      <button id="themeBtn" class="btn ghost">🌙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Sidebar: search & results -->
+    <aside class="panel">
+      <form id="form" class="form" autocomplete="off">
+        <label class="row">
+          <span>Search (login/full name)</span>
+          <input id="query" type="search" placeholder="e.g. torvalds, gaearon, thepracticaldev" required />
+        </label>
+
+        <div class="grid">
+          <label class="row">
+            <span>Per page</span>
+            <select id="perPage">
+              <option>10</option><option selected>12</option><option>20</option><option>30</option>
+            </select>
+          </label>
+          <label class="row">
+            <span>Sort</span>
+            <select id="sort">
+              <option value="best">Best match</option>
+              <option value="followers">Followers</option>
+              <option value="repositories">Public repos</option>
+              <option value="joined">Joined (newest)</option>
+            </select>
+          </label>
+        </div>
+
+        <details>
+          <summary class="muted small">Advanced (optional token)</summary>
+          <label class="row">
+            <span>GitHub token (PAT)</span>
+            <input id="token" type="password" placeholder="ghp_... (optional for higher rate limits)" />
+          </label>
+        </details>
+
+        <div class="actions">
+          <button class="btn" type="submit">Search</button>
+          <button id="loadMore" class="btn ghost" type="button">Load more</button>
+          <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+        </div>
+      </form>
+
+      <div id="results" class="results">
+        <!-- user cards injected -->
+      </div>
+
+      <p id="searchError" class="error hidden"></p>
+    </aside>
+
+    <!-- Content: profile -->
+    <section class="card profile">
+      <div id="emptyState" class="empty">
+        🔎 Qidiruvdan foydalanuvchini tanlang — profil tafsilotlari shu yerda paydo bo‘ladi.
+      </div>
+
+      <article id="profileCard" class="hidden">
+        <header class="phead">
+          <img id="avatar" alt="avatar">
+          <div class="pinfo">
+            <h2 id="name">—</h2>
+            <div class="muted" id="login">—</div>
+            <p id="bio" class="bio">—</p>
+            <div class="badges">
+              <span id="followers" class="badge">👥 —</span>
+              <span id="following" class="badge">➡ —</span>
+              <span id="repos" class="badge">📦 —</span>
+            </div>
+            <div class="links">
+              <a id="ghLink" class="btn" target="_blank" rel="noopener">Open on GitHub ↗</a>
+              <button id="bookmarkBtn" class="btn ghost" type="button" title="Bookmark">⭐</button>
+            </div>
+          </div>
+        </header>
+
+        <ul class="meta">
+          <li id="location">📍 —</li>
+          <li id="company">🏢 —</li>
+          <li id="blog">🔗 —</li>
+          <li id="joined">🗓 —</li>
+          <li id="email">✉ —</li>
+          <li id="twitter">🐦 —</li>
+        </ul>
+
+        <hr class="sep" />
+
+        <div class="repo-controls">
+          <div class="grid">
+            <label class="row">
+              <span>Filter by language</span>
+              <select id="langFilter"><option value="all" selected>All</option></select>
+            </label>
+            <label class="row">
+              <span>Sort repos</span>
+              <select id="repoSort">
+                <option value="updated">Recently updated</option>
+                <option value="stars">Most stars</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="reposList" class="repos">
+          <!-- repo items -->
+        </div>
+        <p id="profileError" class="error hidden"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">© 2025 • Built by <b>Bobokulov Shakhzod</b> • API: api.github.com</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
